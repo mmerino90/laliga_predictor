@@ -45,9 +45,12 @@ On 2026-04-09 this repo committed predictions for the last 80 matches of 2025-26
 | | Accuracy | RPS ↓ |
 |---|---:|---:|
 | Committed predictions (old pipeline) | 50.0% | 0.221 |
+| Corrected pipeline, same 80 matches | 46.3% | 0.212 |
 | Bookmakers' odds, same 80 matches | 52.5% | 0.209 |
 
 The old pipeline predicted a home win for **all 80** matches. Those fixtures had no odds, so the odds features were filled in with averages. The current pipeline reads upcoming odds from `fixtures.csv`, which fixes this.
+
+80 matches is a small sample: a 95% interval on accuracy at this size is about ±11 points, so none of the gaps in this table is statistically meaningful. The corrected pipeline picks a home win in 61% of these matches (bookmakers: 84%), and its RPS is better than the old pipeline's. The 3,040-match walk-forward results above are the stronger evidence.
 
 ### Lesson learned: a leakage bug
 
